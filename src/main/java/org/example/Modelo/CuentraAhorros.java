@@ -1,0 +1,49 @@
+package org.example.Modelo;
+
+public class CuentraAhorros extends CuentaBancaria{
+    private static double MIN_deposito = 10000.0;
+    private static double INTERES_BENEFICIO = 0.03;
+
+
+
+    public CuentraAhorros(int numeroDeCuenta, String nombredelTitular, double saldoInicial) {
+        super(numeroDeCuenta, nombredelTitular, saldoInicial);
+    }
+
+    @Override
+    public void depositar(double dinero) {
+         if (dinero < MIN_deposito){
+             System.out.println("no se pudo completar el deposito ");
+             return;
+         }
+         this.Saldo += dinero;
+        System.out.println("deposito exitoso!");
+    }
+
+    @Override
+    public void retirar(double dinero) {
+        if (dinero < 0 || dinero > this.Saldo){
+            System.out.println("no es posible hacer el retiro");
+            return;
+        }
+        String evento = "Retiro de : "+dinero+" [";
+        this.Saldo -= dinero;
+    }
+
+    @Override
+    public void aplicarbeneficio() {
+       double beneficio = this.Saldo*INTERES_BENEFICIO;
+       this.Saldo+=beneficio;
+       String evento = "Aplico de benefio[saldo: "+this.Saldo+" ]";
+       registrar(evento);
+    }
+
+    @Override
+    public String MostrartipoDeCuenta() {
+        return "Cuenta de Ahorros";
+    }
+
+    public static void main(String[] args) {
+
+    }
+}
