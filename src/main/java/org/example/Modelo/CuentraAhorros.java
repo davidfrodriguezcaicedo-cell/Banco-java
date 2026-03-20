@@ -17,6 +17,8 @@ public class CuentraAhorros extends CuentaBancaria{
              return;
          }
          this.Saldo += dinero;
+        String evento = "deposito de : "+dinero+" saldo total = "+this.Saldo;
+        registrar(evento);
         System.out.println("deposito exitoso!");
     }
 
@@ -26,8 +28,9 @@ public class CuentraAhorros extends CuentaBancaria{
             System.out.println("no es posible hacer el retiro");
             return;
         }
-        String evento = "Retiro de : "+dinero+" [";
         this.Saldo -= dinero;
+        String evento = "Retiro de : "+dinero+" saldo total = "+this.Saldo;
+        registrar(evento);
     }
 
     @Override
