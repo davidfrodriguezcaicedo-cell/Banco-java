@@ -4,7 +4,7 @@ public class CuentaCorriente extends CuentaBancaria{
     private final static double SOBREGIRO_LIMITE = 500000.0;
     private final static double COBRO_COMISION = 0.05;
     private final static double COMISION_FIJA = 15000.0;
-    public CuentaCorriente(int numeroDeCuenta, String nombredelTitular, double saldoInicial) {
+    public CuentaCorriente(String numeroDeCuenta, String nombredelTitular, double saldoInicial) {
         super(numeroDeCuenta, nombredelTitular, saldoInicial);
     }
 

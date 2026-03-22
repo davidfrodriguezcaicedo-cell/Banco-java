@@ -1,25 +1,27 @@
 package org.example.Modelo;
 
 import java.text.DateFormat;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
 
 public abstract class CuentaBancaria {
-    protected final int NumeroDeCuenta;
+    protected final String NumeroDeCuenta;
     protected final String NombredelTitular;
     protected double Saldo;
-    List<String> Movimientos;
+    List<String> Movimientos = new ArrayList<>();
     private static final DateTimeFormatter FMT =
             DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
-    public CuentaBancaria(int numeroDeCuenta, String nombredelTitular, double saldoInicial) {
+    public CuentaBancaria(String numeroDeCuenta, String nombredelTitular, double saldoInicial) {
         this.NombredelTitular = nombredelTitular;
         this.Saldo = saldoInicial;
         NumeroDeCuenta = numeroDeCuenta;
         registrar("Cuenta creada con saldo inicial: "+saldoInicial);
     }
     public void registrar(String evento){
-        String entrada = "["+ LocalTime.now().format(FMT)+"]"+evento;
+        String entrada = "["+ LocalDateTime.now().format(FMT)+"]"+evento;
         Movimientos.add(entrada);
     }
 
@@ -43,11 +45,18 @@ public abstract class CuentaBancaria {
     }
 
 
-
-
+    @Override
+    public String toString() {
+        return "CuentaBancaria{" +
+                "NumeroDeCuenta='" + NumeroDeCuenta + '\'' +
+                ", NombredelTitular='" + NombredelTitular + '\'' +
+                ", Saldo=" + Saldo +
+                ", Movimientos=" + Movimientos +
+                '}';
+    }
 
     //getters
-    public int getNumeroDeCuenta() {
+    public String getNumeroDeCuenta() {
         return NumeroDeCuenta;
     }
     public String getNombredelTitular() {

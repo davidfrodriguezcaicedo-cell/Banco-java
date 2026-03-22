@@ -1,12 +1,12 @@
 package org.example.Modelo;
 
-public class CuentraAhorros extends CuentaBancaria{
+public class CuentaAhorros extends CuentaBancaria{
     private static double MIN_deposito = 10000.0;
     private static double INTERES_BENEFICIO = 0.03;
 
 
 
-    public CuentraAhorros(int numeroDeCuenta, String nombredelTitular, double saldoInicial) {
+    public CuentaAhorros(String numeroDeCuenta, String nombredelTitular, double saldoInicial) {
         super(numeroDeCuenta, nombredelTitular, saldoInicial);
     }
 
@@ -47,6 +47,8 @@ public class CuentraAhorros extends CuentaBancaria{
     }
 
     public static void main(String[] args) {
-
+        System.out.println("prueba objetos");
+        var cuenta = new CuentaAhorros("1", "david", 1000.0);
+        System.out.println(cuenta);
     }
 }

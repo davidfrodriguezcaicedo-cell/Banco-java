@@ -9,7 +9,7 @@ public class CuentaInversion extends CuentaBancaria {
     private static int LIMITE_RETIROS_AL_MES = 1;
     private static double BENEFICIO_MENSUAL;
     private static final int[] variablesBENEFICIO = {5, 8};
-    public CuentaInversion(int numeroDeCuenta, String nombredelTitular, double saldoInicial) {
+    public CuentaInversion(String numeroDeCuenta, String nombredelTitular, double saldoInicial) {
         super(numeroDeCuenta, nombredelTitular, saldoInicial);
     }
 
@@ -56,7 +56,7 @@ public class CuentaInversion extends CuentaBancaria {
 
     @Override
     public String MostrartipoDeCuenta() {
-        return "";
+        return "CuentaInversion";
     }
 
     public static void main(String[] args) {

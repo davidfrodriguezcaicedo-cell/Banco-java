@@ -8,7 +8,7 @@ public class ICuentaDaoIMP implements ICuentaDao{
     @Override
     public void GuardarCuenta(CuentaBancaria cuentaBancaria) {
 
-       String numero =  Integer.toString(cuentaBancaria.getNumeroDeCuenta());
+       String numero =  cuentaBancaria.getNumeroDeCuenta();
        cuentas.put(numero, cuentaBancaria);
        System.out.println("se ha guardado correctamente");
     }
@@ -29,10 +29,10 @@ public class ICuentaDaoIMP implements ICuentaDao{
 
     @Override
     public void ActualizarCuenta(CuentaBancaria cuenta) {
-        if(cuentas.containsKey(Integer.toString(cuenta.getNumeroDeCuenta()))){
-            cuentas.replace(Integer.toString(cuenta.getNumeroDeCuenta()), cuenta );
+        if(cuentas.containsKey(cuenta.getNumeroDeCuenta())){
+            cuentas.replace(cuenta.getNumeroDeCuenta(), cuenta );
         }
-       return;
+
     }
 
     @Override
@@ -41,6 +41,6 @@ public class ICuentaDaoIMP implements ICuentaDao{
               cuentas.remove(NumeroDecuenta);
               return;
         }
-        return;
+
     }
 }
