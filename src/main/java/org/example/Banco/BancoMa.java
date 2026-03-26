@@ -1,11 +1,7 @@
 package org.example.Banco;
 
 import org.example.Dao.ICuentaDao;
-import org.example.Dao.ICuentaDaoIMP;
-import org.example.Modelo.CuentaBancaria;
-import org.example.Modelo.CuentaCorriente;
-import org.example.Modelo.CuentaAhorros;
-import org.example.Modelo.CuentaInversion;
+import org.example.Modelo.*;
 
 import java.util.HashMap;
 import java.util.Objects;
@@ -39,7 +35,18 @@ public class BancoMa {
         CuentaInversion cuentaInversion = new CuentaInversion(numeroCuenta, titular, saldoInicial);
         cuentaDao.GuardarCuenta(cuentaInversion);
         return cuentaInversion;
-
+    }
+    public CuentaEmpresarial AbrirCuentaEmpresarial(String titular, double saldoInicial){
+        String numeroCuenta = generarNumero("EMP");
+        CuentaEmpresarial cuentaEmpresarial = new CuentaEmpresarial(numeroCuenta, titular, saldoInicial);
+        cuentaDao.GuardarCuenta(cuentaEmpresarial);
+        return cuentaEmpresarial;
+    }
+    public CuentaNomina AbrirCuentaNomina(String titular, double saldoInicial){
+        String numeroCuenta = generarNumero("NOM");
+        CuentaNomina CuentaNomina = new CuentaNomina(numeroCuenta, titular, saldoInicial);
+        cuentaDao.GuardarCuenta(CuentaNomina);
+        return CuentaNomina;
     }
     public void ListarCuentas(){
          var LiscaCuentas = cuentaDao.ListarCuentas();
@@ -66,14 +73,29 @@ public class BancoMa {
     public HashMap<String, CuentaBancaria> getCuentas(){
          return cuentaDao.ListarCuentas();
     }
+    public void cierreMensual() {
+        System.out.println("\n  ══ Cierre mensual — Aplicando beneficios / comisiones ══");
+
+        var cuentas = cuentaDao.ListarCuentas().values();
+        for (CuentaBancaria c : cuentas) {
+            System.out.println("\n  " + c.MostrartipoDeCuenta() + " | " + c.getNumeroDeCuenta());
+            c.aplicarbeneficio();
+            // Si es cuenta de inversión, reinicia el ciclo
+            if (c instanceof CuentaInversion ci) {
+                System.out.println("  Reiniciando ciclo para cuenta de inversión...");
+                ci.NuevoCicloMensual();
+                System.out.println("  Nuevo ciclo mensual iniciado para " + ci.getNumeroDeCuenta());
+            }
+        }
+    }
+    public void resumenGeneral() {
+         var cuentas = cuentaDao.ListarCuentas().values();
+        double total = cuentas.stream().mapToDouble(CuentaBancaria::getSaldo).sum();
+        System.out.printf("%n  ══ %s | Total activos: $%.2f | Cuentas: %d ══%n",
+                nombre, total, cuentas.size());
+    }
+
      public static void main(String[] args) {
-        var banco = new BancoMa(new ICuentaDaoIMP(), "Banco Java");
-        banco.CargarDatos();
-         System.out.println("prueba 1");
-        banco.ListarCuentas();
-         System.out.println("cierre mensual");
-        banco.CierreMensual();
-         System.out.println("prueba 2");
-        banco.ListarCuentas();
+
     }
 }
